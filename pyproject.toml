@@ -1,0 +1,111 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spydermon"
+version = "1.0.0"
+description = "SpyderMon - Advanced process monitor and analyzer for Windows - PE analysis, threat detection, system monitoring"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "SpyderMon Project", email = "spydermon@example.com"}
+]
+keywords = [
+    "process", "monitor", "analyzer", "windows", "security",
+    "malware", "reverse-engineering", "pe", "executable",
+    "network", "memory", "debugging", "threat-detection",
+    "spydermon", "forensics", "analysis"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Monitoring",
+    "Topic :: Software Development :: Debuggers",
+]
+
+dependencies = [
+    "PyQt6>=6.4.0",
+    "psutil>=5.9.0",
+    "loguru>=0.7.0",
+]
+
+[project.optional-dependencies]
+pe = ["pefile>=2023.2.7"]
+pdf = ["reportlab>=4.0.0"]
+screenshot = ["Pillow>=10.0.0"]
+watchdog = ["watchdog>=3.0.0"]
+win32 = ["pywin32>=306"]
+frida = ["frida>=16.0.0", "frida-tools>=12.0.0"]
+disasm = ["capstone>=5.0.0"]
+yara = ["yara-python>=4.3.0"]
+all = [
+    "pefile>=2023.2.7",
+    "reportlab>=4.0.0",
+    "Pillow>=10.0.0",
+    "watchdog>=3.0.0",
+    "pywin32>=306",
+    "capstone>=5.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-qt>=4.2.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+spydermon = "spydermon.app:main"
+
+[project.urls]
+Homepage = "https://github.com/your-username/spydermon"
+Documentation = "https://github.com/your-username/spydermon#readme"
+Repository = "https://github.com/your-username/spydermon.git"
+Issues = "https://github.com/your-username/spydermon/issues"
+
+[tool.setuptools]
+packages = [
+    "spydermon",
+    "spydermon.core",
+    "spydermon.gui",
+    "spydermon.gui.widgets",
+    "spydermon.gui.styles",
+    "spydermon.utils",
+    "spydermon.storage",
+    "spydermon.reports"
+]
+
+[tool.setuptools.package-data]
+spydermon = ["*.qss", "*.css", "assets/*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
